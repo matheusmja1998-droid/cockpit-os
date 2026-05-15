@@ -90,43 +90,72 @@ Skills externas prontas pra instalar. Use como referencia ao criar skills novas 
 **Como instalar:** Ja vem como skill global. Chamar com `/yt-transcript`
 **Fonte:** Skill validada pelo curso Claude Code OS
 
-### Transcribe
-**O que faz:** Transcreve videos de qualquer plataforma (YouTube, Instagram, TikTok, X/Twitter, Vimeo e 1000+ sites) usando yt-dlp + Whisper. Mais robusta que YT Transcript.
+### Cockpit Transcribe
+**O que faz:** Transcreve videos de qualquer plataforma (YouTube, Instagram, TikTok, X/Twitter, Vimeo e 1000+ sites) usando yt-dlp + faster-whisper. Tudo roda local, sem API externa.
 **Bom pra:** Transcrever Reels, TikToks, posts de X/Twitter com video, qualquer URL de video
-**Precisa de:** yt-dlp + ffmpeg (a skill faz setup automatico)
-**Como instalar:** `git clone https://github.com/duduesh/transcribe ~/.claude/skills/transcribe`
-**Fonte:** Skill open-source, repo publico
+**Precisa de:** Python 3, yt-dlp, faster-whisper, ffmpeg (a skill faz setup automatico via `/cockpit-transcribe install`)
+**Como instalar:** `git clone https://github.com/matheusmja1998-droid/cockpit-transcribe ~/.claude/skills/cockpit-transcribe`
+**Fonte:** Skill do Cockpit, repo publico
 
 ---
 
-## Trafego pago e analytics
+## Trafego pago e analytics (Cockpit)
 
-### GA4 (skill)
-**O que faz:** Le dados do Google Analytics 4 via API oficial. 13 subcomandos: realtime, landing pages, conversoes, fontes de trafego, comportamento.
-**Bom pra:** Relatorios de trafego, dashboards de site, analise de campanhas UTM, tempo real
-**Precisa de:** Service account com acesso de leitura na propriedade GA4
-**Como instalar:** `git clone https://github.com/duduesh/ga4-ratos ~/.claude/skills/ga4-ratos`. Setup conversacional na primeira vez
-**Fonte:** Skill open-source, repo publico
-
-### Ads (cerebro orquestrador)
-**O que faz:** Diagnostico, relatorio, auditoria e estrategia para Meta Ads e Google Ads. Usa benchmarks brasileiros, Quality Gates e Health Score. Orquestra `meta-ads-ratos`, `google-ads-ratos` e `ga4-ratos`.
-**Bom pra:** Diagnostico de conta, relatorio de performance, auditoria de tragefo, identificar problemas de campanha
-**Como instalar:** `git clone https://github.com/duduesh/ads-ratos ~/.claude/skills/ads-ratos`
-**Fonte:** Skill open-source, repo publico
-
-### Meta Ads (skill)
-**O que faz:** Gerencia campanhas Meta Ads (Facebook/Instagram) via SDK oficial. 43 subcomandos: CRUD completo, targeting, criativos, insights, duplicar campanhas, trocar URL tags.
+### Cockpit Meta
+**O que faz:** Gerencia campanhas Meta Ads (Facebook/Instagram) via SDK oficial. CRUD completo, targeting, criativos, insights, duplicar campanhas, trocar URL tags.
 **Bom pra:** Gestao de Meta Ads, criar/pausar campanhas, ajustar orcamento, ler metricas
 **Precisa de:** Token Meta Business
-**Como instalar:** `git clone https://github.com/duduesh/meta-ads-ratos ~/.claude/skills/meta-ads-ratos`
-**Fonte:** Skill open-source, repo publico
+**Como instalar:** `git clone https://github.com/matheusmja1998-droid/cockpit-meta ~/.claude/skills/cockpit-meta`
+**Fonte:** Skill do Cockpit, repo publico
 
-### Google Ads (skill)
-**O que faz:** Gerencia campanhas Google Ads via SDK oficial. 30 subcomandos: GAQL, CRUD, Quality Score, Keyword Planner com volume e CPC.
+### Cockpit Google
+**O que faz:** Gerencia campanhas Google Ads via SDK oficial. GAQL, CRUD, Quality Score, Keyword Planner com volume e CPC.
 **Bom pra:** Gestao de Google Ads, pesquisa de keywords, relatorios via GAQL, monitorar quality score
 **Precisa de:** Conta Google Ads + developer token
-**Como instalar:** `git clone https://github.com/duduesh/google-ads-ratos ~/.claude/skills/google-ads-ratos`
-**Fonte:** Skill open-source, repo publico
+**Como instalar:** `git clone https://github.com/matheusmja1998-droid/cockpit-google ~/.claude/skills/cockpit-google`
+**Fonte:** Skill do Cockpit, repo publico
+
+### Cockpit Report
+**O que faz:** Gera relatorios semanais e mensais de performance para clientes, cruzando dados de Meta Ads, Google Ads e CRM.
+**Bom pra:** Relatorios automaticos, dashboards de performance, analise de tendencias semana sobre semana
+**Como instalar:** `git clone https://github.com/matheusmja1998-droid/cockpit-report ~/.claude/skills/cockpit-report`
+**Fonte:** Skill do Cockpit, repo publico
+
+### Cockpit Debrief
+**O que faz:** Faz o debriefing completo de um lancamento de infoproduto. Cruza planilhas de leads e compradores, busca investimento na Meta Ads API, analisa por posicionamento, temperatura, criativos e campanhas.
+**Bom pra:** Pos-lancamento, analisar o que funcionou, identificar gargalos da operacao
+**Como instalar:** `git clone https://github.com/matheusmja1998-droid/cockpit-debrief ~/.claude/skills/cockpit-debrief`
+**Fonte:** Skill do Cockpit, repo publico
+
+### Cockpit Creative
+**O que faz:** Cria pacote de criativos de imagem para anuncios Meta Ads. Gera copy + renderiza nos formatos feed (1080x1080) e stories (1080x1920) via Playwright.
+**Bom pra:** Lote de criativos em escala, anuncios de remarketing, criativos de imagem
+**Como instalar:** `git clone https://github.com/matheusmja1998-droid/cockpit-creative ~/.claude/skills/cockpit-creative`
+**Fonte:** Skill do Cockpit, repo publico
+
+### Cockpit Guardiao
+**O que faz:** Monitoramento 24/7 de anuncios Meta Ads via Claude API + Telegram. Avisa quando algo sai do padrao (CTR caindo, CPM subindo, etc.).
+**Bom pra:** Lancamentos ao vivo, contas com muitos criativos, evitar saturacao
+**Como instalar:** `git clone https://github.com/matheusmja1998-droid/cockpit-guardiao ~/.claude/skills/cockpit-guardiao`
+**Fonte:** Skill do Cockpit, repo publico
+
+### Cockpit Dossie
+**O que faz:** Cria ou completa o dossie (CLAUDE.md) de um cliente via entrevista guiada + pesquisa automatica de site, Instagram e mercado.
+**Bom pra:** Onboarding de cliente novo, mapear avatar e mercado, manter contexto atualizado
+**Como instalar:** `git clone https://github.com/matheusmja1998-droid/cockpit-dossie ~/.claude/skills/cockpit-dossie`
+**Fonte:** Skill do Cockpit, repo publico
+
+### Cockpit Onboarding
+**O que faz:** Dispara o checklist completo de onboarding de cliente novo. Cria pasta, dossie inicial, lista de acessos, contrato, estrutura de marca.
+**Bom pra:** Padronizar entrada de clientes novos, nao esquecer nenhum passo
+**Como instalar:** `git clone https://github.com/matheusmja1998-droid/cockpit-onboarding ~/.claude/skills/cockpit-onboarding`
+**Fonte:** Skill do Cockpit, repo publico
+
+### Cockpit Track
+**O que faz:** Configura tracking server-side via Cloudflare Workers. Manda eventos para Meta CAPI e GA4 Measurement Protocol direto do servidor, contornando bloqueio do iOS 17+.
+**Bom pra:** Recuperar 25-40% das conversoes que pixel padrao perde, tracking iOS 17+
+**Como instalar:** `git clone https://github.com/matheusmja1998-droid/cockpit-track ~/.claude/skills/cockpit-track`
+**Fonte:** Skill do Cockpit, repo publico
 
 ---
 

@@ -200,24 +200,24 @@ gh release create v1.0.0
 
 ## Trafego pago e analytics
 
-> Pra Meta Ads, Google Ads e GA4 a recomendacao e usar as skills da comunidade Claude Code, que ja embrulham as APIs em comandos prontos com as melhores praticas (benchmarks BR, Quality Gates, Health Score). Listadas tambem em `templates/skills/catalogo.md`.
+> Pra Meta Ads, Google Ads e GA4 a recomendacao e usar as skills do Cockpit, que ja embrulham as APIs em comandos prontos. Listadas tambem em `templates/skills/catalogo.md`.
 
 ### Google Analytics 4 (Data API)
 **O que faz:** Le dados de propriedades GA4: sessoes, usuarios, pageviews, conversoes, fontes de trafego, landing pages, dados em tempo real
 **Precisa de conta:** Sim, propriedade GA4 + service account com acesso de leitura
-**Recomendacao:** Use a skill `/ga4-ratos` (ja vem com 13 subcomandos prontos: realtime, landing pages, conversoes, etc). Repo: github.com/duduesh/ga4-ratos
+**Recomendacao:** Configurar via Cockpit Report (em desenvolvimento) ou usar a Data API diretamente. Documentacao: developers.google.com/analytics/devguides/reporting/data/v1
 **Quando usar:** Skills que precisam ler trafego, performance de landing pages, conversoes, dados de comportamento do site
 
 ### Meta Ads (Marketing API)
 **O que faz:** Gerencia campanhas no Facebook/Instagram Ads: criar, editar, pausar, duplicar, ler insights, configurar publicos
 **Precisa de conta:** Sim, conta de anuncios Meta + token de longa duracao
-**Recomendacao:** Use a skill `/meta-ads-ratos` (43 subcomandos cobrindo CRUD completo + targeting). Orquestrada por `/ads-ratos` quando precisar de diagnostico/relatorio. Repo: github.com/duduesh/meta-ads-ratos
+**Recomendacao:** Use a skill `/cockpit-meta` (CRUD completo + targeting + insights). Repo: github.com/matheusmja1998-droid/cockpit-meta
 **Quando usar:** Skills de gestao de midia paga Meta, relatorios de performance, criacao de campanhas, ajuste de orcamento
 
 ### Google Ads API
 **O que faz:** Le e edita campanhas Google Ads (Search, Performance Max, Shopping), busca keywords, le quality score, gera relatorios via GAQL
 **Precisa de conta:** Sim, conta Google Ads + developer token
-**Recomendacao:** Use a skill `/google-ads-ratos` (30 subcomandos: GAQL + CRUD + Quality Score + Keyword Planner). Orquestrada por `/ads-ratos` quando precisar de diagnostico/relatorio. Repo: github.com/duduesh/google-ads-ratos
+**Recomendacao:** Use a skill `/cockpit-google` (GAQL + CRUD + Quality Score + Keyword Planner). Repo: github.com/matheusmja1998-droid/cockpit-google
 **Quando usar:** Skills de gestao Google Ads, pesquisa de keywords, relatorios de quality score, monitoramento de campanhas
 
 ---
